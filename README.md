@@ -7,7 +7,11 @@
 ![dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
-![A fragmented photo carved as one piece (gray from the first break) next to the same photo rebuilt by Recover Anything](docs/before-after.jpg)
+> **Just lost your photos? Stop using the card now.** Don't take new photos, don't format it, and don't click "Repair". Every new file can overwrite the ones you want back.
+
+![Recover Anything on a formatted SD card: triage says the odds are good, recover brings back 24 of 24 photos with their original names, 8 of them rebuilt from scattered pieces](docs/demo.gif)
+
+<sub>A real run on a simulated card that was heavily fragmented, then formatted. Made with [`tools/make_demo_gif.py`](tools/make_demo_gif.py).</sub>
 
 Deleted photos from your camera? Formatted the wrong SD card? Seeing "this card needs to be formatted"? Recover Anything reads the card **without ever writing to it**. It finds every photo, video and document it can, and **rebuilds photos that were stored in scattered pieces**. Original file names come back **even after a format**. It checks every file and gives you a sorted folder plus a plain-language report.
 
@@ -63,6 +67,8 @@ Each card is a 4 GB SD card image with 32 KB clusters; each run takes 20 to 30 s
 > These are simulated cards built to behave like real ones. Reports from real hardware are very welcome: open an issue with what happened and what came back.
 
 ## What makes it different
+
+![A fragmented photo carved as one piece (gray from the first break) next to the same photo rebuilt by Recover Anything](docs/before-after.jpg)
 
 - **It never writes to your card.** It opens the device read-only and copies it to an image first when there's room, and it never runs "repair" tools. Before saving anything, it works out every physical disk a write into the output folder could land on, by device identity rather than by path. It follows bind mounts, LVM and encrypted volumes, overlay and FUSE folders, disk images stored on the card (loop devices, `.dmg`, `.vhd`), Windows links, junctions and `\\?\` paths, and network shares served by the computer itself. It refuses if any of them is the card, or if it can't tell. Each card copy is fingerprinted by its partition table, boot area and file listing, so one card's copy is never reused for another.
 - **Fragmented photos and videos come back whole.** When a camera fills the hole left by a deleted photo, the next photo (or video) is split across several places. After a format, ordinary carvers glue the pieces together in disk order, and you get the gray half-picture above. Recover Anything decodes each photo as it walks the card. It notices the moment the bytes stop belonging to that photo, then finds the piece that continues the picture. Videos are rebuilt using their own index, which lists where every frame must start. A photo only counts as recovered when its last block decodes, the image ends exactly where it should, and the picture matches the small preview the camera stored inside it; a video only counts when every frame is where its index says, and, if it was rebuilt from pieces, a frame start is checked right next to every place it jumps.

@@ -244,7 +244,7 @@ Turn anything that goes wrong into an issue, and add a simulated scenario that r
   - [x] Switch the README quick start, and the skill's install line, to `pipx install recover-anything` (done just before the first tag, so the PyPI page shows it).
   - [x] Release page on GitHub for `v0.1.0`, with notes (13 November 2026).
   - For the next release: raise `version` in `pyproject.toml`, merge that, then tag the merged commit `vX.Y.Z` and push the tag. PyPI never takes the same version twice. Then add a release page with `gh release create vX.Y.Z --verify-tag`.
-- [ ] Add a short demo GIF of a recovery at the top of the README (for example with vhs or asciinema). This is the biggest lever for stars.
+- [x] Add a short demo GIF of a recovery at the top of the README: `docs/demo.gif`, a real run on a simulated card, made with `tools/make_demo_gif.py` (1 December 2026). Swap in a recording of a real card after step 1.
 - [x] Issue templates: "Real card report", which asks for `triage` output (it holds no file names or contents), and "Bug" (`.github/ISSUE_TEMPLATE/`).
 - [ ] Launch posts: Show HN, r/photography, r/datarecovery and r/ClaudeAI, plus awesome lists for Claude Code skills and forensics. Drafts exist outside the repo; none is posted. Post after the real-card test (step 1).
 
